@@ -279,32 +279,4 @@ export const DATA = {
       video: "",
     },
   ],
-  hackathons: [
-    {
-      title: "KathCode",
-      dates: "July 2024",
-      location: "Balkumari, Lalitpur",
-      description:
-        "A tourism platform to keep track of tourists and where they actually go.",
-      links: [],
-    },
-
-    {
-      title: "TechTrix",
-      dates: "September 18th - 19th, 2023",
-      location: "Shantinagar, Kathmandu",
-      description:
-        "A patient-referral platform — book doctor appointments online or offline, plus emergency pandemic alerts.",
-      icon: "public",
-      links: [],
-    },
-    {
-      title: "HExGenius",
-      dates: "July 19th - 21th, 2023",
-      location: "Chyasal, Lalitpur",
-      description:
-        "Live tracking for trash trucks — schedules and routes based on where you actually live.",
-      links: [],
-    },
-  ],
 } as const;

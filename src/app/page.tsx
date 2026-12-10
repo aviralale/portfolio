@@ -1,6 +1,7 @@
 import BlurText from "@/components/BlurText";
 import Navbar from "@/components/navbar";
 import SpotlightCard from "@/components/SpotlightCard";
+import { getRecentArticles } from "@/data/articles";
 import { DATA } from "@/data/resume";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +21,9 @@ const personJsonLd = {
   sameAs: [DATA.contact.social.GitHub.url, DATA.contact.social.LinkedIn.url, DATA.contact.social.Instagram.url],
 };
 
-export default function Page() {
+export default async function Page() {
+  const articles = await getRecentArticles();
+
   return (
     <main className="mx-auto min-h-screen w-full min-w-0 pb-28 max-w-6xl px-5 text-foreground sm:px-8 lg:px-12">
       <script
@@ -80,8 +83,18 @@ export default function Page() {
         </div>
       </section>
 
+      <section id="experience" className="border-b border-border py-16 sm:py-20">
+        <div className="mb-8">
+          <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Experience</p>
+          <h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Work history.</h2>
+        </div>
+        <div className="grid gap-x-10 md:grid-cols-2">
+          {DATA.experience.map((item) => <article key={`${item.company}-${item.start}`} className="grid grid-cols-[1fr_auto] gap-4 border-t border-border py-4"><div><h3 className="text-sm font-medium text-foreground">{item.company}</h3><p className="mt-1 text-xs text-muted-foreground">{item.role}</p></div><p className="text-right text-[10px] leading-5 text-muted-foreground">{item.start}<br />{item.end}</p></article>)}
+        </div>
+      </section>
+
       <section id="about" className="grid gap-10 border-b border-border py-16 sm:py-20 md:grid-cols-[.7fr_1.3fr] md:gap-16">
-        <div><p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">About</p><h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">A bit about me.</h2></div>
+        <div><p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Profile</p><h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">A bit about me.</h2></div>
         <div>
           <Markdown className="space-y-4 text-base leading-8 text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4">{DATA.summary}</Markdown>
           <div className="mt-8 border-t border-border pt-6">
@@ -100,16 +113,13 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="experience" className="grid gap-10 border-b border-border py-16 sm:py-20 md:grid-cols-2 md:gap-16">
-        <div>
-          <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Experience</p>
-          <h2 className="mb-7 text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Work history.</h2>
-          <div>{DATA.experience.map((item) => <article key={`${item.company}-${item.start}`} className="grid grid-cols-[1fr_auto] gap-4 border-t border-border py-4"><div><h3 className="text-sm font-medium text-foreground">{item.company}</h3><p className="mt-1 text-xs text-muted-foreground">{item.role}</p></div><p className="text-right text-[10px] leading-5 text-muted-foreground">{item.start}<br />{item.end}</p></article>)}</div>
-        </div>
-        <div>
+      <section id="education" className="border-b border-border py-16 sm:py-20">
+        <div className="mb-8">
           <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Education</p>
-          <h2 className="mb-7 text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Education.</h2>
-          <div>{DATA.education.map((item) => <article key={item.school} className="grid grid-cols-[1fr_auto] gap-4 border-t border-border py-4"><div><h3 className="text-sm font-medium text-foreground">{item.school}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{item.degree}</p></div><p className="text-right text-[10px] leading-5 text-muted-foreground">{item.start}<br />{item.end}</p></article>)}</div>
+          <h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Education.</h2>
+        </div>
+        <div className="grid gap-x-10 md:grid-cols-2">
+          {DATA.education.map((item) => <article key={item.school} className="grid grid-cols-[1fr_auto] gap-4 border-t border-border py-4"><div><h3 className="text-sm font-medium text-foreground">{item.school}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{item.degree}</p></div><p className="text-right text-[10px] leading-5 text-muted-foreground">{item.start}<br />{item.end}</p></article>)}
         </div>
       </section>
 
@@ -127,17 +137,61 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="border-b border-border py-16 sm:py-20">
-        <div className="mb-8"><p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Outside the usual work</p><h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Hackathons</h2></div>
-        <div className="grid gap-x-8 md:grid-cols-3">{DATA.hackathons.map((event) => <article key={event.title} className="border-t border-border py-5"><div className="flex justify-between gap-3 text-[10px] text-muted-foreground"><span>{event.dates}</span><span>{event.location}</span></div><h3 className="mt-4 text-base font-semibold">{event.title}</h3><p className="mt-2 text-xs leading-5 text-muted-foreground">{event.description}</p></article>)}</div>
-      </section>
+      {articles.length > 0 && (
+        <section id="writing" className="border-b border-border py-16 sm:py-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+            <div>
+              <p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">From the blog</p>
+              <h2 className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Recent writing.</h2>
+            </div>
+            <Link href="https://fr.abiralale.com.np" target="_blank" rel="noreferrer" className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+              View all articles
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {articles.map((article) => {
+              const articleUrl = `https://fr.abiralale.com.np/posts/${encodeURIComponent(article.slug)}`;
+              const publishedDate = new Intl.DateTimeFormat("en", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                timeZone: "Asia/Kathmandu",
+              }).format(new Date(article.published_at));
+
+              return (
+                <SpotlightCard key={article.id} theme="system" spotlightColor="rgba(60, 78, 54, 0.34)" intensity={0.14} spotlightSize={200} softness={0.82} flare={false} className="!rounded-2xl !p-0">
+                  <article className="relative z-[2] h-full">
+                    <Link href={articleUrl} target="_blank" rel="noreferrer" aria-label={`Read ${article.title}`} className="group block">
+                      {article.cover_image ? (
+                        <div className="relative aspect-[1.8] overflow-hidden rounded-t-2xl bg-muted">
+                          <Image src={article.cover_image} alt={`${article.title} cover`} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                        </div>
+                      ) : (
+                        <div className="flex aspect-[1.8] items-center justify-center rounded-t-2xl bg-muted">
+                          <span className="text-xs font-medium uppercase tracking-[.16em] text-muted-foreground">{article.category?.name ?? "Writing"}</span>
+                        </div>
+                      )}
+                    </Link>
+                    <div className="p-5 sm:p-6">
+                      <p className="text-[10px] font-medium uppercase tracking-[.12em] text-muted-foreground">{article.category?.name ?? "Article"} / {publishedDate} / {article.reading_time} min read</p>
+                      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-foreground">{article.title}</h3>
+                      <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{article.excerpt}</p>
+                      <Link href={articleUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex text-xs font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">Read article</Link>
+                    </div>
+                  </article>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section id="contact" className="flex flex-col gap-6 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
-        <div><p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Contact</p><h2 className="text-4xl font-semibold tracking-[-.06em] sm:text-5xl">Get in touch.</h2><p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">For projects, questions, or just to say hello.</p></div>
+        <div><p className="mb-2 text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground">Contact</p><h2 className="text-4xl font-semibold tracking-[-.06em] sm:text-5xl">Get in touch.👋</h2><p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">For projects, questions, or just to say hello.</p></div>
         <div className="flex flex-col gap-4 sm:items-end"><Link href={`mailto:${DATA.contact.email}`} className="text-lg font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">{DATA.contact.email}</Link><div className="flex flex-wrap gap-x-5 gap-y-2">{Object.entries(DATA.contact.social).filter(([name]) => name !== "Email").map(([name, social]) => <Link key={name} href={social.url} target="_blank" rel="noreferrer" className="text-xs text-muted-foreground hover:text-foreground">{name} ↗</Link>)}</div></div>
       </section>
 
-      <footer className="flex flex-wrap justify-between gap-3 border-t border-border py-5 text-[10px] text-muted-foreground"><span>(c) {new Date().getFullYear()} {DATA.name}</span><Link href="#home" className="hover:text-foreground">Back to top</Link></footer>
+      <footer className="flex flex-wrap justify-between gap-3 border-t border-border py-5 text-[10px] text-muted-foreground"><span>&copy; {new Date().getFullYear()} {DATA.name}</span><Link href="#home" className="hover:text-foreground">Back to top</Link></footer>
     </main>
   );
 }
