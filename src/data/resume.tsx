@@ -9,6 +9,8 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/kathmandu",
   description:
     "React and Django developer in Kathmandu, Nepal. I build and deploy production web applications, lead Ctrl Bits, and teach practical software development.",
+  metaDescription:
+    "React and Django developer in Kathmandu, Nepal, building production web and mobile apps with Next.js, Python, Django REST Framework, REST APIs, and PostgreSQL.",
   summary:
     "I'm a full-stack developer and Python/Django instructor in Kathmandu. I build and deploy production applications with React, Next.js, Django, and REST APIs, from the user interface through databases and Linux deployment. As founder and CEO of [Ctrl Bits](https://ctrlbits.com), I lead a team, review code, and mentor junior developers. I also teach project-based software development in English and Nepali. My work spans e-commerce, education, hospitality, and nonprofit organizations.",
   avatarUrl: "/pfp.jpeg",

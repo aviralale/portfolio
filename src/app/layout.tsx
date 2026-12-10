@@ -12,19 +12,22 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: `${DATA.name} — Full-stack Developer (React, Next.js, Django)`,
+    default: `${DATA.name} | React & Django Developer in Kathmandu, Nepal`,
     template: `%s | ${DATA.name}`,
   },
-  description: DATA.description,
+  description: DATA.metaDescription,
   keywords: [
-    "Aviral Ale",
-    "Full-stack Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Django Developer",
-    "React Native Developer",
-    "Web Developer Nepal",
-    "Kathmandu Developer",
+    DATA.name,
+    "React developer in Nepal",
+    "Django developer in Nepal",
+    "Full-stack developer in Kathmandu",
+    "Next.js developer",
+    "React Native developer",
+    "Python developer Nepal",
+    "Django REST Framework",
+    "REST API development",
+    "PostgreSQL developer",
+    "Web application development Nepal",
     "Ctrl Bits",
   ],
   authors: [{ name: DATA.name, url: DATA.url }],
@@ -33,11 +36,11 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: `${DATA.name} | React & Django Developer in Nepal`,
+    description: DATA.metaDescription,
     url: DATA.url,
     siteName: `${DATA.name}`,
-    locale: "en_US",
+    locale: "en_NP",
     type: "website",
   },
   robots: {
@@ -52,13 +55,9 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: `${DATA.name} | React & Django Developer in Nepal`,
+    description: DATA.metaDescription,
     card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
   },
 };
 
